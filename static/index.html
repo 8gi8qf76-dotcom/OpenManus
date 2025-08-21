@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenManus Web GUI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-robot"></i> OpenManus Web GUI</h1>
+                <div class="header-controls">
+                    <select id="agentSelect" class="agent-select">
+                        <option value="manus">Manus Agent</option>
+                        <option value="mcp">MCP Agent</option>
+                        <option value="flow">Flow Agent</option>
+                    </select>
+                    <button id="configBtn" class="btn btn-secondary">
+                        <i class="fas fa-cog"></i> 配置
+                    </button>
+                    <button id="newSessionBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> 新会话
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-comments"></i> 会话历史</h3>
+                </div>
+                <div id="sessionList" class="session-list">
+                    <!-- Sessions will be populated here -->
+                </div>
+                <div class="sidebar-footer">
+                    <div class="status-info">
+                        <div id="statusIndicator" class="status-indicator status-offline"></div>
+                        <span id="statusText">检查状态中...</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <div id="chatContainer" class="chat-container">
+                    <div class="welcome-message">
+                        <div class="welcome-content">
+                            <i class="fas fa-robot welcome-icon"></i>
+                            <h2>欢迎使用 OpenManus</h2>
+                            <p>选择一个Agent类型并开始对话</p>
+                            <div class="agent-info">
+                                <div class="agent-card">
+                                    <h4>Manus Agent</h4>
+                                    <p>通用AI助手，支持文件操作、代码执行、浏览器自动化等多种工具</p>
+                                </div>
+                                <div class="agent-card">
+                                    <h4>MCP Agent</h4>
+                                    <p>支持模型上下文协议的远程工具访问，可扩展更多功能</p>
+                                </div>
+                                <div class="agent-card">
+                                    <h4>Flow Agent</h4>
+                                    <p>多智能体工作流，支持复杂任务规划和数据分析</p>
+                                </div>
+                            </div>
+                            <div class="setup-notice">
+                                <h4><i class="fas fa-info-circle"></i> 使用前请配置</h4>
+                                <p>点击右上角的"配置"按钮，设置您的API密钥和其他参数</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <textarea id="messageInput" placeholder="输入您的消息..." rows="1"></textarea>
+                        <button id="sendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cog"></i> 配置设置</h2>
+                <button id="closeConfigBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="config-notice">
+                    <div class="notice-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <h4>重要提示</h4>
+                            <p>请在下方配置您的API密钥。支持OpenAI、Anthropic、Azure、Ollama等多种模型。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="config-content">
+                    <div id="configEditor" class="config-editor">
+                        <textarea id="configTextarea" placeholder="配置将在这里显示..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button id="saveConfigBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> 保存配置
+                    </button>
+                    <button id="resetConfigBtn" class="btn btn-secondary">
+                        <i class="fas fa-undo"></i> 重置
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>AI正在思考中...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
